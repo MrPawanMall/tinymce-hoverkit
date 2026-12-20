@@ -1,0 +1,14 @@
+{
+  "name": "tinymce-hoverkit",
+  "version": "1.0.0",
+  "description": "Visual page-building tools for TinyMCE 6: hover options, drag and drop, columns, icons and tables",
+  "main": "src/hoverkit.js",
+  "files": ["src", "vendor"],
+  "scripts": { "test": "node tests/run.cjs" },
+  "repository": { "type": "git", "url": "git+https://github.com/MrPawanMall/tinymce-hoverkit.git" },
+  "homepage": "https://mrpawanmall.github.io/tinymce-hoverkit/",
+  "keywords": ["tinymce", "tinymce-plugin", "wysiwyg", "editor", "page-builder", "drag-and-drop", "bootstrap"],
+  "author": "Pawan Mall (https://www.pawanmall.in)",
+  "license": "MIT",
+  "devDependencies": { "playwright": "^1.49.0" }
+}

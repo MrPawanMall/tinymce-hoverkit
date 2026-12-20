@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HoverKit for TinyMCE: demo and documentation</title>
+<meta name="description" content="Free, open-source page-building tools for TinyMCE 6. Point at a heading, image, icon, card or table to change it. Drag anything into any column.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23312e81'/%3E%3Cpath d='M8 7v18M8 16h9M17 7v18' stroke='white' stroke-width='3.4' fill='none'/%3E%3Ccircle cx='24' cy='9' r='3' fill='%23fb923c'/%3E%3C/svg%3E">
+<style>
+:root { --ink: #1e1b4b; --text: #334155; --line: #dfe3ee; --soft: #f5f6fc; --brand: #312e81; --link: #4338ca; --page: #fff; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 70px; }
+body { margin: 0; color: var(--text); background: var(--page); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid #fb923c; outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.top { position: sticky; top: 0; z-index: 900; background: var(--page); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 22px; height: 56px; }
+.top strong { color: var(--ink); font-size: 18px; margin-right: auto; white-space: nowrap; }
+.top a { text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+h1, h2, h3 { color: var(--ink); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: 30px; margin: 0 0 14px; }
+h3 { font-size: 20px; margin: 32px 0 8px; }
+header.intro { padding: 56px 0 30px; }
+header.intro p { font-size: 19px; max-width: 720px; margin: 0 0 22px; }
+section { padding: 44px 0; border-top: 1px solid var(--line); }
+section.demo { border: 0; padding: 10px 0 48px; }
+.btn { display: inline-block; border: 1px solid var(--brand); background: var(--brand); color: #fff; padding: 10px 18px; border-radius: 7px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.btn.light { background: transparent; color: var(--link); border-color: var(--line); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.note { background: var(--soft); border-radius: 8px; padding: 12px 16px; margin: 16px 0; }
+section h2:not(:first-child) { margin-top: 44px; }
+.demo .row-actions { margin-top: 14px; }
+#editor { width: 100%; height: 640px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 640px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
+th { color: var(--ink); }
+code { font: 0.9em/1.5 ui-monospace, Consolas, monospace; background: var(--soft); padding: 2px 5px; border-radius: 4px; }
+pre { background: #1e1b4b; color: #e0e7ff; padding: 16px 18px; border-radius: 9px; overflow-x: auto; margin: 12px 0 18px; }
+pre code { background: none; padding: 0; color: inherit; font-size: 14px; }
+dialog { width: min(1100px, 94vw); height: 86vh; border: 0; border-radius: 12px; padding: 0; overflow: hidden; }
+dialog::backdrop { background: rgba(15, 23, 42, .6); }
+dialog[open] { display: flex; flex-direction: column; }
+dialog .bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+dialog iframe, dialog textarea { flex: 1; border: 0; width: 100%; background: #fff; }
+dialog textarea { padding: 16px; font: 13px/1.6 ui-monospace, Consolas, monospace; color: #1e293b; resize: none; }
+dialog [hidden] { display: none; }
+footer { border-top: 1px solid var(--line); padding: 26px 0 46px; font-size: 15px; }
+@media (max-width: 640px) { .top .opt { display: none; } header.intro { padding-top: 34px; } }
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+    <strong>HoverKit</strong>
+    <a href="#demo">Demo</a>
+    <a class="opt" href="#features">Features</a>
+    <a href="#start">Docs</a>
+    <a href="https://github.com/MrPawanMall/tinymce-hoverkit">GitHub</a>
+</div></nav>
+
+<main>
+<header class="intro"><div class="wrap">
+    <h1>Point at it. Change it.</h1>
+    <p>HoverKit adds page-building tools to the free TinyMCE 6 editor. Put the mouse on a heading, image, icon, card or table and its options appear right there. Drag anything into any column.</p>
+    <div class="row-actions">
+        <a class="btn" href="#demo">Try it below</a>
+        <a class="btn light" href="#start">Add it to your site</a>
+    </div>
+</div></header>
+
+<section class="demo" id="demo" aria-label="Live demo"><div class="wrap">
+    <p class="note"><strong>Try this:</strong> drag the orange “✥ Card” label into another column, point at the star to change its icon, or select some text. The tools need a mouse or trackpad, so use a computer for the demo.</p>
+    <textarea id="editor" aria-label="Demo editor">
+&lt;h2&gt;Grow your next idea&lt;/h2&gt;
+&lt;p&gt;This is an ordinary page with headings, pictures, cards and a table. Change whatever you like: nothing is sent to a server. Read the &lt;a href="https://github.com/MrPawanMall/tinymce-hoverkit"&gt;project page&lt;/a&gt; to learn more.&lt;/p&gt;
+&lt;div class="row"&gt;
+&lt;div class="col-md-4 mb-4"&gt;&lt;div class="h-100 p-4" style="border: 1px solid #c7d2fe; border-radius: 12px;"&gt;&lt;p&gt;&lt;i class="bx bxs-star" style="font-size: 40px; color: #4f46e5;"&gt;&amp;nbsp;&lt;/i&gt;&lt;/p&gt;&lt;h4&gt;Simple&lt;/h4&gt;&lt;p&gt;Point at a part of the page to see what you can do with it.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="col-md-4 mb-4"&gt;&lt;div class="h-100 p-4" style="border: 1px solid #c7d2fe; border-radius: 12px;"&gt;&lt;p&gt;&lt;i class="bx bxs-rocket" style="font-size: 40px; color: #ea580c;"&gt;&amp;nbsp;&lt;/i&gt;&lt;/p&gt;&lt;h4&gt;Quick&lt;/h4&gt;&lt;p&gt;Duplicate a card, then change its text, icon and color.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class="col-md-4 mb-4"&gt;&lt;div class="h-100 p-4" style="border: 1px solid #c7d2fe; border-radius: 12px;"&gt;&lt;p&gt;&lt;i class="bx bxs-heart" style="font-size: 40px; color: #dc2626;"&gt;&amp;nbsp;&lt;/i&gt;&lt;/p&gt;&lt;h4&gt;Friendly&lt;/h4&gt;&lt;p&gt;Undo brings everything back, so there is nothing to break.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="row align-items-center"&gt;
+&lt;div class="col-md-6 mb-4"&gt;&lt;p&gt;&lt;img src="assets/photo-1.svg" alt="Purple hills" style="width: 100%; border-radius: 12px;"&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;div class="col-md-6 mb-4"&gt;&lt;h3&gt;Move this picture&lt;/h3&gt;&lt;p&gt;Drag it above this heading, beside a paragraph or onto the orange picture below to swap the two. Drag its blue corners to change the size.&lt;/p&gt;&lt;p&gt;&lt;a class="btn btn-primary" href="#"&gt;A button&lt;/a&gt;&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;img class="hk-img-right" src="assets/photo-2.svg" alt="Orange hills" style="width: 30%;"&gt;Text flows beside a picture that is placed on the left or right. On phones the picture takes the full width, so the text never gets too narrow. You can also choose a different picture for phones.&lt;/p&gt;
+&lt;p&gt;Point at a table cell to add rows and columns, copy a row or change the style of the table.&lt;/p&gt;
+&lt;table class="table table-bordered"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th&gt;Plan&lt;/th&gt;&lt;th&gt;Pages&lt;/th&gt;&lt;th&gt;Support&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Starter&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;td&gt;Email&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Team&lt;/td&gt;&lt;td&gt;50&lt;/td&gt;&lt;td&gt;Phone&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+    </textarea>
+    <div class="row-actions">
+        <button class="btn" type="button" id="show-page">See the published page</button>
+        <button class="btn light" type="button" id="show-html">See the HTML</button>
+        <button class="btn light" type="button" id="reset">Start again</button>
+    </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+    <h2>What you can do</h2>
+    <div class="scroll"><table>
+        <thead><tr><th>Point at</th><th>Options</th></tr></thead>
+        <tbody>
+        <tr><td><strong>Heading or text</strong></td><td>Change it to H1–H6 or normal text, move it up or down, duplicate, delete</td></tr>
+        <tr><td><strong>Link or button</strong></td><td>Change the text and address, open in a new tab, remove the link</td></tr>
+        <tr><td><strong>Image</strong></td><td>Left, center, right or full width, size, replace, separate picture for phones, link</td></tr>
+        <tr><td><strong>Icon</strong></td><td>Search more than 1,500 Boxicons, set color and size with a live preview</td></tr>
+        <tr><td><strong>Card or column</strong></td><td>Width, order, new column, new row, move or copy into any column</td></tr>
+        <tr><td><strong>Section or row</strong></td><td>Green bar in the middle: move up or down, move or copy, duplicate, delete</td></tr>
+        <tr><td><strong>Table</strong></td><td>Add or delete rows and columns, copy a row or the table, cell and table style</td></tr>
+        <tr><td><strong>Selected text</strong></td><td>Floating bar with font, size, bold, italic, underline, strikethrough, text color and background</td></tr>
+        </tbody>
+    </table></div>
+    <h3>Dragging</h3>
+    <ul>
+        <li><strong>Images:</strong> drag the picture itself. Drop it at the left or right of a paragraph to let the text flow around it, or in the middle of another picture to swap them.</li>
+        <li><strong>Everything else:</strong> drag the name label with the ✥ sign. Drop it in the middle of a column to put it inside, or at the side of a column to make a new one.</li>
+        <li><strong>Copy:</strong> hold <kbd>Ctrl</kbd> while you drop.</li>
+        <li><strong>Without dragging:</strong> choose “Move to” or “Copy to”, then click the new place. <kbd>Esc</kbd> cancels.</li>
+    </ul>
+    <p>The ⤴ button selects the part around the current one, for example the card around a heading.</p>
+</div></section>
+
+<section id="start"><div class="wrap">
+    <h2>Add it to your site</h2>
+    <p>Download or clone the repository. It includes TinyMCE 6.8.6, so you need no API key and no build step. Keep the <code>src</code> and <code>vendor</code> folders next to each other.</p>
+<pre><code>&lt;textarea id="editor" name="content"&gt;&lt;/textarea&gt;
+
+&lt;script src="/hoverkit/vendor/tinymce/tinymce.min.js"&gt;&lt;/script&gt;
+&lt;script src="/hoverkit/src/hoverkit.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+HoverKit.init('#editor', {
+    uploadUrl: '/upload-image',
+    contentCss: ['/css/bootstrap.min.css', '/css/site.css']
+});
+&lt;/script&gt;</code></pre>
+    <p>The <code>&lt;textarea&gt;</code> always holds the current HTML, so a normal form can submit it.</p>
+
+    <h3>Show the content on your website</h3>
+<pre><code>&lt;link rel="stylesheet" href="/css/bootstrap.min.css"&gt;
+&lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css"&gt;
+&lt;link rel="stylesheet" href="/hoverkit/src/hoverkit-content.css"&gt;
+
+&lt;div class="hoverkit-content"&gt; … saved HTML … &lt;/div&gt;
+
+&lt;script src="/hoverkit/src/hoverkit-page.js"&gt;&lt;/script&gt;</code></pre>
+    <p>Rows and columns use the Bootstrap 5 grid (<code>row</code> and <code>col-md-6</code>), so the page needs Bootstrap or the same class names. <code>hoverkit-page.js</code> is only needed for the “Mobile image” option.</p>
+
+    <h3>Use it with your own TinyMCE setup</h3>
+<pre><code>tinymce.init({
+    selector: '#editor',
+    plugins: 'hoverkit image link lists table',
+    toolbar: 'hkleft hkcenter hkright hkfull hkcolumns | bold italic',
+    content_css: ['/css/bootstrap.min.css', '/hoverkit/src/hoverkit-content.css'],
+    body_class: 'hoverkit-content',
+    hoverkit: { uploadUrl: '/upload-image' }
+});</code></pre>
+    <p>The <code>image</code> and <code>table</code> plugins are needed for the image and table options. Add <code>valid_elements: '*[*]'</code> if your pages use <code>&lt;i&gt;</code> icons or custom attributes. For the text bar, also add the <code>quickbars</code> plugin.</p>
+</div></section>
+
+<section id="options"><div class="wrap">
+    <h2>Options</h2>
+    <h3>HoverKit options</h3>
+    <p>Pass them to <code>HoverKit.init()</code>, or in the <code>hoverkit</code> setting of <code>tinymce.init()</code>.</p>
+    <div class="scroll"><table>
+        <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td><code>uploadUrl</code></td><td>Address that receives the image as <code>file</code> (POST) and answers with JSON: <code>{"url": "…"}</code>, or <code>{"error": "…"}</code></td></tr>
+        <tr><td><code>uploadFields</code></td><td>Extra form fields, for example a CSRF token. Object, or a function that returns one</td></tr>
+        <tr><td><code>uploadHeaders</code></td><td>Extra request headers. Object, or a function that returns one</td></tr>
+        <tr><td><code>upload</code></td><td>Your own upload function: <code>(file, name) =&gt; Promise&lt;url&gt;</code>. Used instead of <code>uploadUrl</code></td></tr>
+        <tr><td><code>iconCss</code></td><td>Style sheets with icons. Boxicons by default; Bootstrap Icons also works. The server must allow reading them (same site or CORS)</td></tr>
+        <tr><td><code>popularIcons</code></td><td>Icon names shown first</td></tr>
+        <tr><td><code>colors</code></td><td>Colors offered for icons</td></tr>
+        <tr><td><code>linkPlaceholder</code></td><td>Example address in the link window</td></tr>
+        <tr><td><code>notify</code></td><td><code>(message) =&gt; …</code> for error messages. By default a SweetAlert2 toast if the page has it, otherwise a TinyMCE message</td></tr>
+        </tbody>
+    </table></div>
+    <p class="note">Without <code>upload</code> or <code>uploadUrl</code>, images are stored inside the HTML as data. That is fine for a trial, but makes real pages heavy.</p>
+
+    <h3>Only for <code>HoverKit.init()</code></h3>
+    <div class="scroll"><table>
+        <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+        <tbody>
+        <tr><td><code>height</code></td><td>Height in pixels (600)</td></tr>
+        <tr><td><code>placeholder</code></td><td>Text shown while the editor is empty</td></tr>
+        <tr><td><code>contentCss</code></td><td>Style sheets of your website, so that the editor looks like the published page. Bootstrap 5.3 by default; include Bootstrap when you set your own</td></tr>
+        <tr><td><code>onChange</code></td><td><code>(html, editor) =&gt; …</code> after every change</td></tr>
+        <tr><td><code>tinymce</code></td><td>Any <a href="https://www.tiny.cloud/docs/tinymce/6/">TinyMCE 6 option</a>. It replaces the one HoverKit sets</td></tr>
+        </tbody>
+    </table></div>
+
+    <h3>Functions</h3>
+<pre><code>const [editor] = await HoverKit.init('#editor');   // normal TinyMCE editor
+editor.getContent();                               // current HTML
+HoverKit.insertRow(editor, [4, 8]);                // add a row, widths in twelfths</code></pre>
+    <p>Toolbar buttons: <code>hkleft</code>, <code>hkcenter</code>, <code>hkright</code>, <code>hkfull</code> (add an image or move the selected one) and <code>hkcolumns</code>.</p>
+</div></section>
+
+<section id="server"><div class="wrap">
+    <h2>On your server</h2>
+    <h3>Receiving images</h3>
+    <p>See <a href="https://github.com/MrPawanMall/tinymce-hoverkit/blob/main/examples/upload.php">examples/upload.php</a> for a small PHP version. Whatever language you use, check that the user is logged in, check the real file type and not only its name, choose the file name yourself and limit the size.</p>
+    <h3>Cleaning the HTML</h3>
+    <p>The editor keeps all tags and attributes, so that designed pages stay as they are. TinyMCE removes scripts in the browser, but anyone can send other data to your server. If people you do not fully trust can save pages, clean the HTML on the server, for example with HTML Purifier (PHP), DOMPurify (Node.js) or nh3 (Python). Allow <code>class</code>, <code>style</code> and <code>data-mobile-src</code>.</p>
+    <h2>Good to know</h2>
+    <ul>
+        <li>The automatic tests run in Chromium with TinyMCE 6.8.6. Other versions are not tested.</li>
+        <li>The hover tools need a mouse or trackpad. On touch screens the normal toolbar still works.</li>
+        <li>The menus are in English.</li>
+    </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+    HoverKit is free under the <a href="https://github.com/MrPawanMall/tinymce-hoverkit/blob/main/LICENSE">MIT License</a>. Made by <a href="https://www.pawanmall.in">Pawan Mall</a>. Using Claude Code? There is a <a href="https://github.com/MrPawanMall/claude-tinymce-hoverkit-skill">skill</a> that adds HoverKit to your project. This is an independent project, not made or endorsed by Tiny Technologies. TinyMCE is a trademark of Tiny Technologies.
+</div></footer>
+
+<dialog id="result" aria-labelledby="result-title">
+    <div class="bar"><strong id="result-title"></strong><button class="btn light" type="button" id="close">Close</button></div>
+    <iframe title="Published page" sandbox="allow-scripts"></iframe>
+    <textarea readonly aria-label="HTML of the page"></textarea>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.14.5/dist/sweetalert2.all.min.js"></script>
+<script src="vendor/tinymce/tinymce.min.js"></script>
+<script src="src/hoverkit.js"></script>
+<script>
+(function () {
+    var start = document.getElementById('editor').value;
+    var dialog = document.getElementById('result');
+    var frame = dialog.querySelector('iframe'), code = dialog.querySelector('textarea');
+    var base = location.href.replace(/[^\/]*([?#].*)?$/, '');
+    var editor;
+
+    HoverKit.init('#editor', { height: 680, tinymce: { toolbar_sticky: true, toolbar_sticky_offset: 56 } })
+        .then(function (list) { editor = list[0]; });
+
+    function open(title, page) {
+        if (!editor) return;
+        document.getElementById('result-title').textContent = title;
+        frame.hidden = !page;
+        code.hidden = page;
+        if (page) {
+            frame.srcdoc = '<!DOCTYPE html><html lang="en"><head><base href="' + base + '"><meta name="viewport" content="width=device-width">' +
+                '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">' +
+                '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/boxicons@2.1.4/css/boxicons.min.css">' +
+                '<link rel="stylesheet" href="src/hoverkit-content.css"></head><body class="p-4"><div class="hoverkit-content">' +
+                editor.getContent() + '</div><script src="src/hoverkit-page.js"><\/script></body></html>';
+        } else code.value = editor.getContent();
+        dialog.showModal();
+    }
+    document.getElementById('show-page').onclick = function () { open('Published page', true); };
+    document.getElementById('show-html').onclick = function () { open('HTML', false); };
+    document.getElementById('close').onclick = function () { dialog.close(); };
+    document.getElementById('reset').onclick = function () {
+        if (!editor) return;
+        Swal.fire({ icon: 'warning', title: 'Start again?', text: 'Your changes in the demo will be lost.', showCancelButton: true, confirmButtonText: 'Start again', confirmButtonColor: '#312e81' })
+            .then(function (answer) { if (answer.isConfirmed) editor.setContent(start); });
+    };
+}());
+</script>
+</body>
+</html>

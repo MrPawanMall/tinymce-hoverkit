@@ -1,0 +1,26 @@
+/* HoverKit for TinyMCE: look of the content. Load it in the editor and on the published page.
+   Put the content in <div class="hoverkit-content"> … </div>. */
+.hoverkit-content img { max-width: 100%; height: auto; }
+.hoverkit-content::after { content: ""; display: table; clear: both; }
+
+.hoverkit-content .hk-img-left { float: left; margin: 0.3em 1.5em 1em 0; }
+.hoverkit-content .hk-img-right { float: right; margin: 0.3em 0 1em 1.5em; }
+.hoverkit-content .hk-img-center,
+.hoverkit-content .hk-img-full { float: none; display: block; margin: 0 auto 1em; }
+
+/* Pictures with a caption */
+.hoverkit-content figure.image { display: table; max-width: 100%; }
+.hoverkit-content figure.image img { width: 100%; }
+.hoverkit-content figure.image figcaption { text-align: center; font-size: 0.9em; padding-top: 0.4em; }
+
+/* Phones: a picture beside text takes the full row, otherwise the text gets too narrow */
+@media (max-width: 575.98px) {
+    .hoverkit-content .hk-img-left,
+    .hoverkit-content .hk-img-right,
+    .hoverkit-content .hk-img-center {
+        float: none;
+        display: block;
+        width: 100% !important;
+        margin: 0 0 1em;
+    }
+}
